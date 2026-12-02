@@ -25,3 +25,34 @@ h1,h2,h3{font-family:'Newsreader',serif;font-weight:600;letter-spacing:-.01em;li
 .list a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .list a b{font:600 19px 'Newsreader',serif}.list span{font-size:14px;color:var(--accent);font-weight:600}
 footer{border-top:1px solid var(--line);background:var(--surface);margin-top:40px;padding:28px 0;font-size:14px;color:var(--soft)}
+
+/* Mobile layout */
+nav a{white-space:nowrap}
+.hero .btn{margin-right:8px}
+.hero .btn.o{margin-left:0}
+@media (max-width:760px){
+  .w{padding:0 18px}
+  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}
+  .logo{font-size:21px;white-space:nowrap;flex:1 1 100%}
+  .logo small{display:none}
+  nav{margin-left:-8px;margin-right:-18px;padding-right:18px;flex:1 1 100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{padding:6px 8px;font-size:13.5px;flex:none}
+  .hero{padding:40px 0 24px}
+  .hero h1{font-size:36px}
+  .hero p{font-size:17px}
+  .grid,.g3{grid-template-columns:1fr 1fr;gap:12px}
+  .btn{display:inline-block;margin-top:14px}
+  .post{padding:36px 18px 56px}
+  .post h1{font-size:32px}
+  .post h2{font-size:23px}
+  .post p{font-size:17px}
+  .list a{gap:12px}
+  .list a b{font-size:18px}
+}
+@media (max-width:480px){
+  .grid,.g3{grid-template-columns:1fr}
+  .hero h1{font-size:33px}
+  .hero .btn{display:block;width:100%;text-align:center;margin-right:0}
+  .hero .btn.o{margin-top:10px}
+}
