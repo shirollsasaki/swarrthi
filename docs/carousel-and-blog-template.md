@@ -24,3 +24,9 @@ Use this for every daily carousel and its blog post. One carousel = one blog pos
 - STE style as above. Verify every date, title, publisher and quote against a primary or catalogue source before publishing. Paraphrase when printed editions differ.
 - Link the post to the Instagram post once it is live. Add the card to quick/index.html with the cover slide as the image.
 - Keep docs/blog-post-template.html as the starting file.
+
+## Linking each post to Instagram (per-post URL)
+- Every carousel has its own Instagram URL (https://www.instagram.com/p/XXXX/). Get it after posting.
+- Set it in two places: the card in quick/index.html (the whole card is one link) and the "Instagram carousel" link in the blog post's byline.
+- Before the post is live, the card and byline link to the profile https://www.instagram.com/swarrthiias/. Only the Quick reads card and the byline are per-post. Other profile links stay as they are.
+- One card per post, newest first. Copy the existing card block (it starts with a "POST CARD" comment) and change the slug, title, tag line, cover image and href.
