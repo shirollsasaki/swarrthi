@@ -57,3 +57,10 @@ nav a{white-space:nowrap}
   .hero .btn.o{margin-top:10px}
 }
 @media (max-width:760px){.list span{white-space:nowrap;flex:none}}
+
+/* Tag filter */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips[hidden],[data-tags][hidden],.nomatch[hidden]{display:none}
+.chip{font:600 13.5px 'Public Sans',system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--soft);cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nomatch{color:var(--soft)}
