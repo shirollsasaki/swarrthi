@@ -26,6 +26,19 @@ button.b.o{background:none;color:var(--ink);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
 .nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
 .dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.made .steps,.made .lead{display:none}.made h1{font-size:30px}.made #out{margin-top:20px}
+.mk{display:inline-block;font:600 14px 'Public Sans';background:none;border:0;color:var(--accent);cursor:pointer;padding:6px 0;text-decoration:underline}
+.sh{position:fixed;inset:0;background:rgba(20,24,31,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sh.on{display:flex}
+.shb{background:#fff;width:min(100%,440px);border-radius:16px 16px 0 0;padding:22px 20px 26px;max-height:92vh;overflow:auto}
+@media(min-width:561px){.sh{align-items:center}.shb{border-radius:16px}}
+.shb h3{font:600 22px Newsreader,Georgia,serif;margin:0 0 4px}.shb p{margin:0 0 14px;color:var(--soft);font-size:14.5px}
+.shb .sec{font:600 13px 'Public Sans';letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:14px 0 4px}.shb .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shb button,.shb a.sb{font:600 15px 'Public Sans';padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center;text-decoration:none;display:block}
+.shb .pri{background:var(--accent);color:#fff;border-color:var(--accent);width:100%;margin-bottom:10px}
+.shb .x{margin-top:12px;width:100%;border:0;color:var(--soft)}
+.shb .ig{display:none;margin-top:12px;background:var(--sunk);border-radius:10px;padding:12px;font-size:14px;color:var(--ink)}
+.shb .ig.on{display:block}.viewer .steps,.viewer .lead,.viewer #again,.viewer .optrow,.viewer h1{display:none}.cta{display:none;background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px;margin:0 0 16px}.viewer .cta{display:block}.cta b{font:600 22px Newsreader,Georgia,serif;display:block}.cta span{display:block;font-size:14.5px;color:#cfd4dd;margin:4px 0 12px}.cta a{display:inline-block;background:#d4f53c;color:#14181f;font:700 15px 'Public Sans';padding:11px 18px;border-radius:8px;text-decoration:none}.shb .fine{font-size:12.5px;color:var(--faint);margin-top:12px}
 @media(max-width:560px){.wr h1{font-size:36px}}
 </style></head><body>
 <header class="top"><div class="w bar"><a class="logo" href="/">Swaarthi IAS<small>An aspirant's notebook</small></a><nav><a href="/compare/">Compare coachings</a><a href="/ai/">The AI way</a><a href="/blog/">Blog</a><a href="/quick/">Quick reads</a></nav></div></header>
@@ -38,12 +51,19 @@ button.b.o{background:none;color:var(--ink);border-color:var(--line)}
 <div class="step"><div class="n">Step 2</div><h2>Paste its answer here</h2><p>Your AI replies with a link and a data block. Easiest: tap the link it gives you. Or copy its whole reply and tap the button below, or paste it in the box.</p><textarea id="inp" placeholder="Or paste the AI's reply here (the link, or the JSON block)"></textarea><button class="b" id="clip">Paste from clipboard</button><button class="b" id="go">Make my cards</button><button class="b o" id="demo">See a sample first</button><div class="err" id="err"></div>
 <div class="note">Privacy: what you paste, or the data in a link, is read by this page in your browser and turned into images there. It is not uploaded, stored or tracked, and no cookies are set. The clipboard button reads your clipboard only when you allow it, only to look for the AI's reply, and nothing leaves your device. Close the tab and it is gone. Your AI provider already holds your chats; that part is between you and them. Ask it to leave out names, and check the answer before you post.</div></div>
 </div>
-<section id="out"><h2>Your UPSC Wrapped</h2><p class="sub">Swipe. Save any card or share them all.</p>
+<section id="out"><div class="cta"><b>Someone shared their UPSC Wrapped with you</b><span>Satire, made by their own AI from their study chats. Yours takes two minutes.</span><a href="/wrapped/">Create yours</a></div><h2 id="outh">Your UPSC Wrapped</h2><p class="sub">Swipe through your four cards. Share them or save the images.</p>
 <div class="optrow"><label for="optsel">Your optional subject</label> <select id="optsel"></select></div><div class="stage"><div class="track" id="track"></div>
 <div class="nav"><button id="prev" aria-label="Previous">&larr;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next">&rarr;</button></div></div>
-<button class="b" id="dlall">Save all cards</button><button class="b o" id="shr">Share</button>
+<button class="b" id="shr">Share</button><button class="b o" id="dlall">Save images</button><div><button class="mk" id="again">Make another</button></div>
 <div class="note">Satire for fun. Not affiliated with UPSC or LBSNAA. Marks are your AI's 0 to 10 self-ratings of each paper, scaled into the range real CSE 2022-25 rank holders scored. It is your AI's guess, not a prediction.</div></section>
 </main>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-label="Share your UPSC Wrapped"><div class="shb"><h3>Share your Wrapped</h3>
+<div class="sec">Share a link</div><p>Friends open your four cards and get a "Create yours" button. The data sits inside the link. Nothing is stored anywhere, but anyone with the link can read what is on your cards.</p>
+<div class="row"><a class="sb" id="shwa" target="_blank" rel="noopener">WhatsApp</a><a class="sb" id="shtg" target="_blank" rel="noopener">Telegram</a><button id="shcp">Copy link</button><button id="shmore">More apps</button></div>
+<div class="sec">Instagram Story</div><p>Four Story-sized images (1080 x 1920) with your cards and "Create yours". On a phone this opens the share sheet, pick Instagram, then Story. A website cannot post to Instagram by itself.</p>
+<button class="pri" id="shig">Share Story images</button>
+<div class="ig" id="igbox"></div>
+<button class="x" id="shx">Close</button></div></div>
 <script>
 (function(){
 var PROMPT=`Make my "UPSC Wrapped": a funny, affectionate mark sheet of how I studied for the UPSC Civil Services exam, based on our past conversations (and the memory you hold about me, if you have it).
@@ -82,7 +102,7 @@ function clean(d){
  return {period:s(d.period,12)||String(new Date().getFullYear()),p:o,optName:s(d.optional_name,26)||'Sociology',
   sessions:num(d.sessions),questions:num(d.questions),days:num(d.active_days),restarts:num(d.restarts),
   top:s(d.top_subject,28)||'Polity',weak:s(d.weak_subject,40)||'Your weakest paper',streak:num(d.longest_streak_days),day:s(d.busiest_day,12),time:s(d.busiest_time,10)||'11 PM',
-  pname:s(p.name,36)||'The Aspirant',pline:s(p.line,150),cadre:s(d.cadre,40)||'Wherever Chai Is Good',post:s(d.first_posting,44),fact:s(d.receipt,110),roast:s(d.roast,140),note:s(d.note,120)};
+  pname:s(p.name,36)||'The Aspirant',pline:s(p.line,150),cadre:s(d.cadre,40)||'Wherever Chai Is Good',post:s(d.first_posting,44),fact:s(d.receipt,150),roast:s(d.roast,140),note:s(d.note,120)};
 }
 function fromLink(t){
  var m=/#v=1&([^\s)>\]"'`]+)/.exec(t);if(!m)throw 0;var o={};
@@ -115,9 +135,47 @@ function foot(c,col,disc,dy,bdy){bdy=bdy||0;
 }
 function roll(d){var h=hour24(d.time);var hh=h%12||12;return hh+(h>=12?'PM':'AM')+'-'+String(Math.min(9999,d.sessions)).padStart(4,'0')}
 function dateStr(){return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function HS(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+var SEED='';function pk(pool,salt){return pool[HS(SEED+'|'+salt)%pool.length]}
+var P={
+band:[["We don't talk about this.","Never opened. Noted.","Blank, but proud.","Kabhi mile hi nahi.","Syllabus: untouched.","Left for later. Always.","Tomorrow. For sure.","Not today, Satan.","This paper is shy.","Pretend it's optional."],
+["Needs a rewrite.","Syllabus misses you.","Revise. Again. Please.","Notes: missing.","Aur padhna padega.","Gaps. Many. Friendly.","Try a flowchart.","Handwriting: brave.","This topic is a ghost.","Chai first, then this."],
+["Solid middle. Safe.","Theek-thaak hai.","Average, but loyal.","Safe. Slightly sleepy.","Par for the course.","Half the syllabus. Bold.","Respectable. Quiet.","Mid. Mid is fine.","Could be worse. Isn't.","Decent. Don't relax."],
+["Strong. Examiner nodded.","Solid. Few red pens.","Good. Very good.","Nearly there, boss.","Respectable. Be proud.","Marks, with manners.","Upar wali band.","Confident, mostly.","Strong. Not smug.","Chai-approved work."],
+["Topper territory.","Examiner took notes.","Suspiciously good.","Teach the toppers.","Full marks energy.","Reads like a rank.","Chef's kiss, sir.","Top shelf. Literally.","Was this you? Wow.","Mains-ready. Mostly."]],
+tot:[["Almost. Chai helps.","Close. Don't quit.","Rome wasn't read.","Warm-up round, yes.","Thoda aur, bhai.","Next year's you wins.","Cutoff said hello.","Breathe. Revise. Repeat.","Fighting spirit. Noted.","Give syllabus time."],
+["Cutoff-ish. Stay calm.","Borderline brilliant.","Hovering near the line.","Neck and neck. Chai.","One notebook away.","Almost a rank. Nice.","Mains-vibes, honestly.","So close it itches.","Steady. Stay steady.","Line pe khade ho."],
+["Topper-adjacent. Breathe.","Almost frame-worthy.","Examiner is nervous.","Respect. Quiet respect.","Rank-curious. Nice.","Close to the list.","Dangerous. In a good way.","Your notes are scary.","Now we're talking.","Interview-ready. Maybe."],
+["Frame this. Seriously.","Rank-holder energy.","Examiner is sweating.","Please be humble now.","Even chai is proud.","Now that is a paper.","Parents: order sweets.","Suspiciously perfect.","Calm down, topper.","Wow. Just wow."]],
+airHi:["1 (in Mummy's heart)","1 (Sharma ji's son: 2)","1 (in the family group)","1 (in chai consumption)","1 (in your reel feed)","1 (on the fridge door)","1 (per neighbour aunty)","1 (in mock tests, once)","1 (in WhatsApp status)","1 (as per your notes)"],
+airLo:["1 (in effort, at least)","2 (in the dream round)","Top 1 (in sleep lost)","1 (in snacks eaten)","1 (in a parallel universe)","1 (ask the pigeons)","Pending, like the tea","1 (in the mohalla)","Classified by chai","1 (spiritually)"],
+res:["QUALIFIED*","SELECTED*","CLEARED*","PASSED*","IN (VIBES)*","MERIT LIST*","HIRED*","PROMOTED*","READY*","APPROVED*"],
+sig:["Chai-in-Chief","Dr. Overthinker","Sec. of Snacks","Prof. Revision","Chief Chai Officer","Ms. Time Table","Hon. Highlighter","Guru, Library","Dept. of Doubts","Mr. Notes Wala"],
+sigT:["CONTROLLER OF OVERTHINKING","DIRECTOR OF DOUBTS","SECRETARY, TEA & SNACKS","HEAD OF LAST-MINUTE REVISION","CHAIRMAN, MIDNIGHT STUDIES","MINISTER OF MOCK TESTS","KEEPER OF THE HIGHLIGHTERS","CUSTODIAN OF THE TIMETABLE","DEAN OF NEWSPAPER BACKLOG","INSPECTOR OF NOTEBOOKS"],
+intro:["Dear Aspirant, after {S} sessions, {Q} questions and one unhealthy relationship with {T}, you are hereby offered the post of Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, {S} sessions, {Q} questions and a deep, complicated bond with {T} have earned you the post of Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, having survived {S} sessions and {Q} questions, mostly about {T}, you are offered the post of Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, in view of {S} sessions, {Q} questions and your devotion to {T}, we are pleased to offer you Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, {Q} questions, {S} sessions and one loud love for {T} have not gone unnoticed. Welcome, Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, we reviewed your {S} sessions and {Q} questions. {T} came up a lot. You are offered Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, for {S} sessions of effort, {Q} questions and unreasonable loyalty to {T}, the Service offers you the post of Probationer.",
+"Dear Aspirant, after {Q} questions across {S} sessions, with {T} as your comfort zone, you are offered Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, {S} sessions. {Q} questions. {T}, again and again. The committee is moved and offers you Probationer, Imaginary Administrative Service.",
+"Dear Aspirant, on the strength of {S} sessions, {Q} questions and a suspicious amount of {T}, you are appointed Probationer, Imaginary Administrative Service."],
+rep:["Report to LBSNAA, Mussoorie. Bring {N} notebooks and 0 excuses.","Reach Mussoorie with {N} notebooks. Leave the backlog at home.","Carry {N} notebooks to LBSNAA. Tea will be provided, sadly.","Report to LBSNAA with {N} highlighters. Leave doubts at the gate.","Pack {N} notebooks and one very large flask for LBSNAA.","LBSNAA awaits you and your {N} half-finished notebooks.","Arrive at Mussoorie with {N} notebooks and a sweater.","Bring {N} notebooks. Not the unread ones.","Report at LBSNAA. {N} notebooks, one charger, zero panic.","Join LBSNAA with {N} notebooks and the face of someone who knows Polity."],
+cad:["Your cadre is {C}.","You are allotted: {C}.","Cadre allotted: {C}.","Your home cadre: {C}.","Your cadre, by fate: {C}.","Cadre: {C}. No transfers.","The cadre has spoken: {C}.","Allotment: {C}, with love.","You will serve in {C}.","Your cadre is {C}. Pack light."],
+slp:["Sleep is optional. It was already optional.","Sleep will be rationed. You have trained for this.","Naps are allowed between files, not during.","Sleep schedule: whatever the file allows.","Eight hours of sleep is a myth. You know this.","Late nights are now official duty.","Alarm clocks are issued free of charge.","Chai breaks are a fundamental right.","Dinner at 11 PM is now policy.","Sleep is pending, like your files."],
+wk:["{W} will be tested on day one.","{W} will meet you at the gate.","Be ready: {W} has your number.","{W} is waiting in Mussoorie.","The first quiz is on {W}. Sorry.","Your known risk, {W}, joins the batch.","{W} will be revised. Eventually.","Do not look at {W}. It looks back.","Training begins with {W}. Brace.","A faculty member will ask about {W}."],
+jn:["Joining time: {T}, the hour you work best.","Report by {T}. You are sharpest then.","Reporting hour: {T}. Your prime time.","Be present at {T}. No excuses, only chai.","{T} sharp. Bring your best self.","Your slot is {T}. We know your habits.","Joining: {T}. Coffee provided.","Join at {T}. The brain wakes up then.","{T} is when you shine. Report then.","Roll call at {T}. Be awake."],
+coach:["Self-Doubt","Overthinking","Revision","Backlog","Last-Minute","Mock Test","Chai Break","Current Affairs","Answer Writing","Hope"],
+snk:["Snacks onboard: Maggi, chai, unresolved doubts. Please do not revise {T} aloud.","Snacks onboard: samosa, chai, one printed PYQ. Do not debate {T} with strangers.","Pantry car serves Maggi, regrets and chai. Discussing {T} loudly is discouraged.","Onboard menu: chai, biscuit, optimism. Please keep your {T} notes down.","Snacks onboard: poha, chai, pending files. Co-passengers have heard enough about {T}.","Tea on the trolley, doubts in the aisle. Please do not quiz anyone on {T}.","Onboard: bhujia, chai, mild panic. Reading {T} out loud is a fineable offence.","Snacks onboard: pakora, chai, hope. Please spare the window seat from {T}.","Pantry menu: sandwich, chai, a little fear. Do not recite {T} after 10 PM.","Meals served: dal, chai, existential dread. Please do not mention {T} to the TTE.","Snacks onboard: biscuits, chai, tabs open. No {T} flashcards in the aisle.","Onboard: chips, chai, revision guilt. Please do not explain {T} to the pantry staff."],
+chg:["Charge: 3 files, 1 jeep, 400 phone calls before breakfast.","Charge: 1 district, 2 phones, 0 days off.","Charge: 40 files, 1 fan, and one very loud MLA.","Charge: 1 office, 5 peons' worth of paperwork, 3 chai orders.","Charge: 2 jeeps, 1 broken AC, 100 petitions.","Charge: the flood file, the road file, and the file on files.","Charge: 12 meetings, 1 inspection, lunch at 4 PM.","Charge: 1 tehsil, 7 complaints, and a surprise visit.","Charge: ration, roads and a lot of tea.","Charge: 300 signatures before lunch.","Charge: 1 sub-division, 0 weekends, many calls.","Charge: a district of opinions and one working printer."]
+};
+function bandR(r,k){var i=r>=9?4:r>=7?3:r>=5?2:r>=3?1:0;return pk(P.band[i],'band'+k)}
 function build(d){
  var cards=[],f,c,y,i;
  var sc={},tot=0;KEYS.forEach(function(k){sc[k]=mapScore(k,d.p[k].r);tot+=sc[k]});
+ SEED=[d.sessions,d.questions,d.days,d.restarts,d.top,d.weak,d.pname,tot].join('|');var fl=function(t,m){var o=t;for(var q in m)o=o.split('{'+q+'}').join(m[q]);return o};
  // ---- 1 mark sheet
  f=mk('#f6edd2');c=f.c;
  c.strokeStyle=NAVY;c.lineWidth=6;c.strokeRect(34,34,W-68,H-68);c.lineWidth=2;c.strokeRect(48,48,W-96,H-96);
@@ -131,24 +189,24 @@ function build(d){
  c.fillRect(M,402,CW,3);
  y=405;
  KEYS.forEach(function(k,j){
-  var lab=k==='optional'?(d.opt||d.optName)+' (Optional)':LAB[k];var rem=d.p[k].rem||band(d.p[k].r);
-  var ls=fit1(c,lab,'600 #px '+SERIF,32,22,500);T(c,lab,M+8,y+46,'600 '+ls+'px '+SERIF,NAVY);
+  var lab=k==='optional'?(d.opt||d.optName)+' (Optional)':LAB[k];var rem=d.p[k].rem||bandR(d.p[k].r,k);
+  var ls=fit1(c,lab,'600 #px '+SERIF,32,22,470);T(c,lab,M+8,y+46,'600 '+ls+'px '+SERIF,NAVY);
   T(c,String(MAXM[k]),616,y+46,'700 32px '+MONO,NAVY,'right');T(c,String(sc[k]),724,y+46,'700 32px '+MONO,NAVY,'right');
   var rs=fit1(c,rem,'italic 500 #px '+SERIF,26,17,246);T(c,rem,748,y+44,'italic 500 '+rs+'px '+SERIF,RED);
   c.globalAlpha=.35;c.fillStyle=NAVY;c.fillRect(M,y+68,CW,1);c.globalAlpha=1;y+=68});
  c.fillStyle=NAVY;c.fillRect(M,y,CW,3);
- var tr=tot<790?'Almost. Chai helps.':tot<835?'Topper-adjacent. Breathe.':'Frame this. Seriously.';
+ var tr=pk(P.tot[tot<760?0:tot<830?1:tot<890?2:3],'tot');
  T(c,'WRITTEN TOTAL',M+8,y+48,'700 32px '+SERIF,NAVY);T(c,'1750',616,y+48,'700 32px '+MONO,NAVY,'right');T(c,String(tot),724,y+48,'700 32px '+MONO,NAVY,'right');var trs=fit1(c,tr,'italic 700 #px '+SERIF,26,17,246);T(c,tr,748,y+46,'italic 700 '+trs+'px '+SERIF,RED);
  c.fillRect(M,y+68,CW,3);c.fillRect(M,y+75,CW,1);
  var by=y+108;c.lineWidth=3;c.strokeStyle=NAVY;
  c.strokeRect(M,by,CW/2-12,132);c.strokeRect(M+CW/2+12,by,CW/2-12,132);
- T(c,'RESULT',M+20,by+36,'800 18px '+SANS,NAVY,'left',2.6);T(c,'QUALIFIED*',M+20,by+98,'400 42px '+DISP,RED);
+ T(c,'RESULT',M+20,by+36,'800 18px '+SANS,NAVY,'left',2.6);var rst=pk(P.res,'res');T(c,rst,M+20,by+98,'400 '+fit1(c,rst,'400 #px '+DISP,42,26,CW/2-48)+'px '+DISP,RED);
  T(c,'PREDICTED AIR',M+CW/2+32,by+36,'800 18px '+SANS,NAVY,'left',2.6);
- var air=AIRS[d.sessions%AIRS.length];para(c,air,M+CW/2+32,by+82,'400 #px '+DISP,32,22,RED,CW/2-56,2,1.2);
+ var air=pk(tot>=830?P.airHi:P.airLo,'air');para(c,air,M+CW/2+32,by+82,'400 #px '+DISP,32,22,RED,CW/2-56,2,1.2);
  T(c,'REMARKS',M,by+190,'800 18px '+SANS,NAVY,'left',2.6);
  para(c,d.pname+'. '+d.pline,M,by+232,'700 #px '+HAND,36,24,RED,580,2,1.1);
- T(c,'Chai-in-Chief',W-M-130,by+235,'700 36px '+HAND,NAVY,'center');c.fillStyle=NAVY;c.fillRect(W-M-290,by+248,290,2);T(c,'CONTROLLER OF OVERTHINKING',W-M-145,by+274,'600 15px '+SANS,NAVY,'center',2);
- foot(c,NAVY,"*Qualified for chai. Not affiliated with UPSC. Marks scaled to real CSE 2022-25 rank-holder ranges.",-16,-30);
+ var sgi=HS(SEED+'|sig')%P.sig.length,sg=P.sig[sgi],sgt=P.sigT[(sgi+HS(SEED+'|sgt'))%P.sigT.length];T(c,sg,W-M-145,by+235,'700 '+fit1(c,sg,'700 #px '+HAND,36,22,280)+'px '+HAND,NAVY,'center');c.fillStyle=NAVY;c.fillRect(W-M-290,by+248,290,2);T(c,sgt,W-M-145,by+274,'600 '+fit1(c,sgt,'600 #px '+SANS,15,10,262)+'px '+SANS,NAVY,'center',1.2);
+ foot(c,NAVY,"*By vibes only. Not affiliated with UPSC. Marks scaled to real CSE 2022-25 rank-holder ranges.",-16,-30);
  cards.push(f.cv);
  // ---- 2 offer
  f=mk('#ffffff');c=f.c;var nb=Math.max(1,Math.round(d.days/13));
@@ -157,8 +215,8 @@ function build(d){
  c.fillStyle=INK;c.fillRect(M,190,CW,4);
  T(c,'No. WRAP/'+d.period+'/'+roll(d),M,238,'400 22px '+MONO,INK);T(c,'Date: '+dateStr(),W-M,238,'400 22px '+MONO,INK,'right');
  var os=fit1(c,'Offer of appointment',"400 #px "+DISP,76,48,CW);T(c,'Offer of appointment',M,348,'400 '+os+'px '+DISP,INK);
- y=para(c,'Dear Aspirant, after '+fmt(d.sessions)+' sessions, '+fmt(d.questions)+' questions and one unhealthy relationship with '+d.top+', you are hereby offered the post of Probationer, Imaginary Administrative Service.',M,420,'500 #px '+SERIF,36,30,INK,CW,5,1.4);
- y+=14;var items=['Report to LBSNAA, Mussoorie. Bring '+nb+' notebooks and 0 excuses.','Your cadre is '+d.cadre+'.','Sleep is optional. It was already optional.',d.weak+' will be tested on day one.','Joining time: '+d.time+', the hour you work best.'];
+ y=para(c,fl(pk(P.intro,'intro'),{S:fmt(d.sessions),Q:fmt(d.questions),T:d.top}),M,420,'500 #px '+SERIF,36,30,INK,CW,5,1.4);
+ y+=14;var items=[fl(pk(P.rep,'rep'),{N:nb}),fl(pk(P.cad,'cad'),{C:d.cadre}),pk(P.slp,'slp'),fl(pk(P.wk,'wk'),{W:d.weak}),fl(pk(P.jn,'jn'),{T:d.time})];
  items.forEach(function(t,k){T(c,(k+1)+'.',M,y+34,'700 34px '+SERIF,INK);y=para(c,t,M+48,y+34,'500 #px '+SERIF,34,28,INK,CW-48,3,1.35)+14});
  c.save();c.translate(830,1160);c.rotate(-.1);c.scale(.8,.8);c.strokeStyle='#1d3fbb';c.lineWidth=7;c.strokeRect(-150,-44,300,88);c.font='400 46px '+DISP;c.fillStyle='#1d3fbb';c.textAlign='center';c.fillText('ACCEPTED',0,16);c.restore();
  foot(c,INK,'Satire. Not a real offer. Not affiliated with UPSC or LBSNAA.');
@@ -172,26 +230,26 @@ function build(d){
  c.strokeStyle=INK;c.lineWidth=3;c.setLineDash([12,9]);c.beginPath();c.moveTo(tx+44,ty+90);c.lineTo(tx+tw-44,ty+90);c.stroke();c.setLineDash([]);
  T(c,'FROM',tx+44,ty+150,'600 22px '+SANS,'#555','left',2);T(c,'TO',tx+tw-44,ty+150,'600 22px '+SANS,'#555','right',2);
  c.font='400 66px '+DISP;var hw=c.measureText('HOME').width,mw=c.measureText('MUSSOORIE').width;T(c,'HOME',tx+44,ty+232,'400 66px '+DISP,INK);T(c,'MUSSOORIE',tx+tw-44,ty+232,'400 66px '+DISP,INK,'right');var ax=((tx+44+hw)+(tx+tw-44-mw))/2;c.strokeStyle='#1d3fbb';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(ax-26,ty+210);c.lineTo(ax+26,ty+210);c.moveTo(ax+6,ty+190);c.lineTo(ax+28,ty+210);c.lineTo(ax+6,ty+230);c.stroke();c.lineCap='butt';
- var g=[['PASSENGER','ASPIRANT, 1A'],['COACH / SEAT','Self-Doubt / '+(d.streak||21)],['DEPARTS',d.time.toUpperCase()],['BAGGAGE',nb+' notebooks']];
+ var g=[['PASSENGER','ASPIRANT, 1A'],['COACH / SEAT',pk(P.coach,'coach')+' / '+(d.streak||21)],['DEPARTS',d.time.toUpperCase()],['BAGGAGE',nb+' notebooks']];
  g.forEach(function(a,k){var gx=tx+44+(k%2)*(tw/2-10),gy=ty+330+Math.floor(k/2)*110;T(c,a[0],gx,gy,'700 18px '+SANS,'#666','left',2.4);var sz=fit1(c,a[1],'700 #px '+MONO,38,22,tw/2-70);T(c,a[1],gx,gy+46,'700 '+sz+'px '+MONO,INK)});
  var seed=d.sessions*7+d.questions,x=tx+44,bx;c.fillStyle=INK;
  while(x<tx+tw-44){seed=(seed*1103515245+12345)&0x7fffffff;var bw=3+(seed%4)*3;if(x+bw>tx+tw-44)break;c.fillRect(x,ty+th-170,bw,100);x+=bw+3+((seed>>4)%3)*3}
- para(c,'Snacks onboard: Maggi, chai, unresolved doubts. Please do not revise '+d.top+' aloud.',M-28,ty+th+76,'600 #px '+SANS,34,26,'#dfe6ff',W-2*M+56,3,1.35);
+ para(c,fl(pk(P.snk,'snk'),{T:d.top}),M-28,ty+th+76,'600 #px '+SANS,34,26,'#dfe6ff',W-2*M+56,3,1.35);
  foot(c,'#fff','Satire. Not a real ticket. Not affiliated with UPSC, LBSNAA or Indian Railways.',-6);
  cards.push(f.cv);
  // ---- 4 posting
- f=mk('#ffd23f');c=f.c;var bx0=70,by0=90,bw0=W-140,bh0=950;
+ f=mk('#ffd23f');c=f.c;var bx0=70,by0=d.fact?60:90,bw0=W-140,bh0=d.fact?1010:950,rs=d.fact?56:62;
  c.fillStyle=INK;rr(c,bx0+14,by0+14,bw0,bh0,6);c.fill();c.fillStyle='#fffdf5';rr(c,bx0,by0,bw0,bh0,6);c.fill();c.strokeStyle=INK;c.lineWidth=5;rr(c,bx0,by0,bw0,bh0,6);c.stroke();
  var px=bx0+50,pw=bw0-100;
  T(c,'OFFICE ORDER · FIRST POSTING',px,by0+66,'800 20px '+SANS,INK,'left',4);
  var post=d.post||('SDM, '+d.top+' Nagar');
  y=para(c,'You are posted as '+post+'.',px,by0+160,'400 #px '+DISP,80,44,INK,pw,3,1.06);
- y=para(c,'Charge: 3 files, 1 jeep, 400 phone calls before breakfast.',px,y+24,'500 #px '+SERIF,36,28,INK,pw,2,1.3);
+ y=para(c,pk(P.chg,'chg'),px,y+24,'500 #px '+SERIF,36,28,INK,pw,2,1.3);
  y+=20;var rows=[['Strength',d.top],['Known risk',d.weak],['Longest streak',d.streak+(d.streak===1?' day':' days')],['Peak hour',(d.day?d.day+', ':'')+d.time],['Personality',d.pname]];
- if(d.fact)rows.push(['Receipt',d.fact]);
- c.lineWidth=1;rows.forEach(function(a){c.globalAlpha=.4;c.fillStyle=INK;c.fillRect(px,y,pw,2);c.globalAlpha=1;T(c,a[0],px,y+44,'700 28px '+SERIF,INK);
-  var vs=fit1(c,a[1],'italic 500 #px '+SERIF,30,20,pw-250);T(c,a[1],px+pw,y+44,'italic 500 '+vs+'px '+SERIF,RED,'right');y+=62});
- para(c,'Your turn. Get your posting at swarrthiias.com/wrapped',M-14,by0+bh0+110,'400 #px '+DISP,50,36,INK,W-2*M+28,2,1.15);
+  c.lineWidth=1;rows.forEach(function(a){c.globalAlpha=.4;c.fillStyle=INK;c.fillRect(px,y,pw,2);c.globalAlpha=1;T(c,a[0],px,y+44,'700 28px '+SERIF,INK);
+  var vs=fit1(c,a[1],'italic 500 #px '+SERIF,30,20,pw-250);T(c,a[1],px+pw,y+44,'italic 500 '+vs+'px '+SERIF,RED,'right');y+=rs});
+ if(d.fact){c.globalAlpha=.4;c.fillStyle=INK;c.fillRect(px,y,pw,2);c.globalAlpha=1;T(c,'Receipt',px,y+44,'700 28px '+SERIF,INK);y=para(c,d.fact,px,y+86,'italic 500 #px '+SERIF,34,26,RED,pw,2,1.25)+14}
+ para(c,'Your turn. Get your posting at swarrthiias.com/wrapped',M-14,by0+bh0+(d.fact?90:110),'400 #px '+DISP,d.fact?44:50,34,INK,W-2*M+28,2,1.15);
  foot(c,INK,'Satire. Not an official order. Not affiliated with UPSC.',0);
  cards.push(f.cv);
  return cards;
@@ -201,7 +259,7 @@ function dl(cv,n){cv.toBlob(function(b){var a=document.createElement('a');a.href
 function show(d){
  cards=build(d);var tr=$('track'),dots=$('dots');tr.innerHTML='';dots.innerHTML='';
  cards.forEach(function(cv,k){var sl=document.createElement('div');sl.className='slide';sl.appendChild(cv);var a=document.createElement('div');a.className='acts';var b=document.createElement('button');b.textContent='Save card '+(k+1);b.onclick=function(){dl(cv,k+1)};a.appendChild(b);sl.appendChild(a);tr.appendChild(sl);var i=document.createElement('i');dots.appendChild(i)});
- $('out').style.display='block';upd();tr.scrollTo(0,0);$('out').scrollIntoView({behavior:'smooth'});
+ $('out').style.display='block';document.body.classList.add('made');window.scrollTo(0,0);upd();tr.scrollTo(0,0);
 }
 function upd(){var tr=$('track'),sl=tr.children;if(!sl.length)return;var best=0,bd=1e9,mid=tr.scrollLeft+tr.clientWidth/2;for(var k=0;k<sl.length;k++){var dd=Math.abs(sl[k].offsetLeft+sl[k].offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}}cur=best;[].forEach.call($('dots').children,function(e,k){e.className=k===cur?'on':''})}
 function go(n){var sl=$('track').children;n=Math.max(0,Math.min(sl.length-1,n));$('track').scrollTo({left:sl[n].offsetLeft-($('track').clientWidth-sl[n].offsetWidth)/2,behavior:'smooth'})}
@@ -215,12 +273,33 @@ $('go').onclick=function(){$('err').textContent='';try{var d=parseAny($('inp').v
 $('demo').onclick=function(){run(clean(SAMPLE))};
 $('copy').onclick=function(){var b=$('copy');var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1800)};if(navigator.clipboard)navigator.clipboard.writeText(PROMPT).then(done,function(){sel()});else sel();function sel(){var r=document.createRange();r.selectNodeContents($('prompt'));var g=getSelection();g.removeAllRanges();g.addRange(r);document.execCommand('copy');done()}};
 $('dlall').onclick=function(){cards.forEach(function(cv,k){setTimeout(function(){dl(cv,k+1)},k*350)})};
-$('shr').onclick=function(){var fs=[];var n=0;cards.forEach(function(cv,k){cv.toBlob(function(b){fs.push(new File([b],'upsc-wrapped-'+(k+1)+'.png',{type:'image/png'}));if(++n===cards.length){fs.sort(function(a,b){return a.name<b.name?-1:1});if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,text:'My UPSC Wrapped, by my own AI. Satire. Get yours at swarrthiias.com/wrapped'}).catch(function(){});else alert('Sharing is not supported here. Use Save all cards, then post them.')}})})};
+var PAGE='https://swarrthiias.com/wrapped/',STXT='Look what my AI said about my UPSC prep. Create yours: swarrthiias.com/wrapped';
+function enc(v){return encodeURIComponent(String(v==null?'':v).replace(/[&~#]/g,' ')).replace(/%20/g,'+')}
+function toLink(d){var K=['gs1','gs2','gs3','gs4','essay','optional'];
+ var r=K.map(function(k){return Math.round(d.p[k].r*10)/10}).join(','),rm=K.map(function(k){return enc(d.p[k].rem)}).join('~');
+ return PAGE+'#v=1&sh=1&per='+enc(d.period)+'&r='+r+'&rm='+rm+'&on='+enc(d.opt||d.optName)+'&ss='+d.sessions+'&q='+d.questions+'&ad='+d.days+'&rs='+d.restarts+'&ts='+enc(d.top)+'&ws='+enc(d.weak)+'&st='+d.streak+'&bd='+enc(d.day)+'&bt='+enc(d.time)+'&pn='+enc(d.pname)+'&pl='+enc(d.pline)+'&cd='+enc(d.cadre)+'&fp='+enc(d.post||('SDM, '+d.top+' Nagar'))+'&rc='+enc(d.fact)+'&nt='+enc(d.note)}
+function blobsOf(cvs,pre,cb){var fs=[],n=0;cvs.forEach(function(cv,k){cv.toBlob(function(b){fs[k]=new File([b],pre+(k+1)+'.png',{type:'image/png'});if(++n===cvs.length)cb(fs)})})}
+function canFiles(fs){return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}
+function stories(){return cards.map(function(cv){var c2=document.createElement('canvas');c2.width=1080;c2.height=1920;var c=c2.getContext('2d');var g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1d2a52');g.addColorStop(1,'#14181f');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+ var sw=960,sh=sw*1350/1080,sx=60,sy=(1920-sh)/2;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=50;c.shadowOffsetY=20;c.fillStyle='#fff';rr(c,sx,sy,sw,sh,28);c.fill();c.restore();c.save();rr(c,sx,sy,sw,sh,28);c.clip();c.drawImage(cv,sx,sy,sw,sh);c.restore();
+ T(c,'UPSC WRAPPED',540,sy-80,'800 34px '+SANS,'#d4f53c','center',8);
+ T(c,'Create yours',540,sy+sh+110,'400 76px '+DISP,'#ffffff','center');T(c,'swarrthiias.com/wrapped',540,sy+sh+175,'600 38px '+SANS,'#d4f53c','center',1);
+ T(c,'Satire. Not affiliated with UPSC.',540,1860,'500 26px '+SANS,'#9aa3b5','center');return c2})}
+var LINK='';
+function openSh(){var b=$('igbox');b.className='ig';b.textContent='';LINK=toLink(CUR);$('shwa').href='https://wa.me/?text='+encodeURIComponent(STXT+' '+LINK);$('shtg').href='https://t.me/share/url?url='+encodeURIComponent(LINK)+'&text='+encodeURIComponent(STXT);$('shmore').style.display=navigator.share?'block':'none';$('sh').className='sh on'}
+function closeSh(){$('sh').className='sh'}
+$('shr').onclick=openSh;$('shx').onclick=closeSh;$('sh').onclick=function(e){if(e.target===$('sh'))closeSh()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSh()});
+$('shmore').onclick=function(){navigator.share({text:STXT,url:LINK}).catch(function(){})};
+$('shig').onclick=function(){var cv=stories();blobsOf(cv,'upsc-wrapped-story-',function(fs){if(canFiles(fs)){navigator.share({files:fs}).catch(function(){});return}
+ fs.forEach(function(f,k){setTimeout(function(){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},k*350)});var b=$('igbox');b.className='ig on';b.textContent='This browser cannot send images to Instagram directly, so we saved the 4 Story images. Open Instagram on your phone, tap + then Story, and pick them from your gallery. On a computer, move the images to your phone first (AirDrop, email or WhatsApp to yourself).'})};
+$('shcp').onclick=function(){var b=$('shcp'),ok=function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(STXT+' '+LINK).then(ok,function(){prompt('Copy this',STXT+' '+LINK)});else prompt('Copy this',STXT+' '+LINK)};
+$('again').onclick=function(){document.body.classList.remove('made');$('inp').value='';CUR=null;history.replaceState(null,'',location.pathname);$('prompt').scrollIntoView({behavior:'smooth',block:'start'})};
 function tryText(t,quiet){try{if(!looksLike(t))throw 0;var d=parseAny(t);$('inp').value=t;$('err').textContent='';run(d);return true}catch(e){if(!quiet)$('err').textContent="Couldn't find the AI's reply in your clipboard. Copy the whole reply and try again, or paste it in the box.";return false}}
 var armed=false;$('copy').addEventListener('click',function(){armed=true});
 $('clip').onclick=function(){$('err').textContent='';if(!navigator.clipboard||!navigator.clipboard.readText){$('err').textContent="Your browser can't read the clipboard. Paste into the box instead.";return}navigator.clipboard.readText().then(function(t){tryText(t,false)},function(){$('err').textContent="Clipboard access was blocked. Paste into the box instead."})};
 document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!armed||CUR||!navigator.clipboard||!navigator.clipboard.readText)return;navigator.clipboard.readText().then(function(t){if(tryText(t,true))armed=false},function(){})});
-function fromHash(){var hs=location.hash;if(/^#v=1&/.test(hs)){try{run(fromLink(location.href));return true}catch(e){$('err').textContent="That link looks cut off or changed. Go back to your AI's reply and paste the JSON block below instead."}}return false}
+function fromHash(){var hs=location.hash;if(/^#v=1&/.test(hs)){try{var vw=/[#&]sh=1(&|$)/.test(hs);if(vw){document.body.classList.add('viewer');$('outh').textContent='UPSC Wrapped (satire)'}run(fromLink(location.href));return true}catch(e){$('err').textContent="That link looks cut off or changed. Go back to your AI's reply and paste the JSON block below instead."}}return false}
 window.addEventListener('hashchange',fromHash);
 if(/[?&]sample/.test(location.search))run(clean(SAMPLE));else fromHash();
 })();
