@@ -33,7 +33,7 @@ button.b.o{background:none;color:var(--ink);border-color:var(--line)}
 .shb{background:#fff;width:min(100%,440px);border-radius:16px 16px 0 0;padding:22px 20px 26px;max-height:92vh;overflow:auto}
 @media(min-width:561px){.sh{align-items:center}.shb{border-radius:16px}}
 .shb h3{font:600 22px Newsreader,Georgia,serif;margin:0 0 4px}.shb p{margin:0 0 14px;color:var(--soft);font-size:14.5px}
-.shb .sec{font:600 13px 'Public Sans';letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:14px 0 4px}.shb .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shb .sec{font:600 13px 'Public Sans';letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:14px 0 4px}.shb .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .shb button,.shb a.sb{font:600 15px 'Public Sans';padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:center;text-decoration:none;display:block}
 .shb .pri{background:var(--accent);color:#fff;border-color:var(--accent);width:100%;margin-bottom:10px}
 .shb .x{margin-top:12px;width:100%;border:0;color:var(--soft)}
@@ -57,12 +57,8 @@ button.b.o{background:none;color:var(--ink);border-color:var(--line)}
 <button class="b" id="shr">Share</button><button class="b o" id="dlall">Save images</button><div><button class="mk" id="again">Make another</button></div>
 <div class="note">Satire for fun. Not affiliated with UPSC or LBSNAA. Marks are your AI's 0 to 10 self-ratings of each paper, scaled into the range real CSE 2022-25 rank holders scored. It is your AI's guess, not a prediction.</div></section>
 </main>
-<div class="sh" id="sh" role="dialog" aria-modal="true" aria-label="Share your UPSC Wrapped"><div class="shb"><h3>Share your Wrapped</h3>
-<div class="sec">Share a link</div><p>Friends open your four cards and get a "Create yours" button. The data sits inside the link. Nothing is stored anywhere, but anyone with the link can read what is on your cards.</p>
-<div class="row"><a class="sb" id="shwa" target="_blank" rel="noopener">WhatsApp</a><a class="sb" id="shtg" target="_blank" rel="noopener">Telegram</a><button id="shcp">Copy link</button><button id="shmore">More apps</button></div>
-<div class="sec">Instagram Story</div><p>Four Story-sized images (1080 x 1920) with your cards and "Create yours". On a phone this opens the share sheet, pick Instagram, then Story. A website cannot post to Instagram by itself.</p>
-<button class="pri" id="shig">Share Story images</button>
-<div class="ig" id="igbox"></div>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-label="Share UPSC Wrapped"><div class="shb"><h3>Share UPSC Wrapped</h3><p>Send friends the link so they can make theirs. Your cards and data are not in it.</p>
+<div class="row"><a class="sb" id="shwa" target="_blank" rel="noopener">WhatsApp</a><a class="sb" id="shtg" target="_blank" rel="noopener">Telegram</a><button id="shcp">Copy link</button></div>
 <button class="x" id="shx">Close</button></div></div>
 <script>
 (function(){
@@ -273,27 +269,12 @@ $('go').onclick=function(){$('err').textContent='';try{var d=parseAny($('inp').v
 $('demo').onclick=function(){run(clean(SAMPLE))};
 $('copy').onclick=function(){var b=$('copy');var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1800)};if(navigator.clipboard)navigator.clipboard.writeText(PROMPT).then(done,function(){sel()});else sel();function sel(){var r=document.createRange();r.selectNodeContents($('prompt'));var g=getSelection();g.removeAllRanges();g.addRange(r);document.execCommand('copy');done()}};
 $('dlall').onclick=function(){cards.forEach(function(cv,k){setTimeout(function(){dl(cv,k+1)},k*350)})};
-var PAGE='https://swarrthiias.com/wrapped/',STXT='Look what my AI said about my UPSC prep. Create yours: swarrthiias.com/wrapped';
-function enc(v){return encodeURIComponent(String(v==null?'':v).replace(/[&~#]/g,' ')).replace(/%20/g,'+')}
-function toLink(d){var K=['gs1','gs2','gs3','gs4','essay','optional'];
- var r=K.map(function(k){return Math.round(d.p[k].r*10)/10}).join(','),rm=K.map(function(k){return enc(d.p[k].rem)}).join('~');
- return PAGE+'#v=1&sh=1&per='+enc(d.period)+'&r='+r+'&rm='+rm+'&on='+enc(d.opt||d.optName)+'&ss='+d.sessions+'&q='+d.questions+'&ad='+d.days+'&rs='+d.restarts+'&ts='+enc(d.top)+'&ws='+enc(d.weak)+'&st='+d.streak+'&bd='+enc(d.day)+'&bt='+enc(d.time)+'&pn='+enc(d.pname)+'&pl='+enc(d.pline)+'&cd='+enc(d.cadre)+'&fp='+enc(d.post||('SDM, '+d.top+' Nagar'))+'&rc='+enc(d.fact)+'&nt='+enc(d.note)}
-function blobsOf(cvs,pre,cb){var fs=[],n=0;cvs.forEach(function(cv,k){cv.toBlob(function(b){fs[k]=new File([b],pre+(k+1)+'.png',{type:'image/png'});if(++n===cvs.length)cb(fs)})})}
-function canFiles(fs){return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}
-function stories(){return cards.map(function(cv){var c2=document.createElement('canvas');c2.width=1080;c2.height=1920;var c=c2.getContext('2d');var g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1d2a52');g.addColorStop(1,'#14181f');c.fillStyle=g;c.fillRect(0,0,1080,1920);
- var sw=960,sh=sw*1350/1080,sx=60,sy=(1920-sh)/2;c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=50;c.shadowOffsetY=20;c.fillStyle='#fff';rr(c,sx,sy,sw,sh,28);c.fill();c.restore();c.save();rr(c,sx,sy,sw,sh,28);c.clip();c.drawImage(cv,sx,sy,sw,sh);c.restore();
- T(c,'UPSC WRAPPED',540,sy-80,'800 34px '+SANS,'#d4f53c','center',8);
- T(c,'Create yours',540,sy+sh+110,'400 76px '+DISP,'#ffffff','center');T(c,'swarrthiias.com/wrapped',540,sy+sh+175,'600 38px '+SANS,'#d4f53c','center',1);
- T(c,'Satire. Not affiliated with UPSC.',540,1860,'500 26px '+SANS,'#9aa3b5','center');return c2})}
-var LINK='';
-function openSh(){var b=$('igbox');b.className='ig';b.textContent='';LINK=toLink(CUR);$('shwa').href='https://wa.me/?text='+encodeURIComponent(STXT+' '+LINK);$('shtg').href='https://t.me/share/url?url='+encodeURIComponent(LINK)+'&text='+encodeURIComponent(STXT);$('shmore').style.display=navigator.share?'block':'none';$('sh').className='sh on'}
+var PAGE='https://swarrthiias.com/wrapped/',STXT='Look what my AI said about my UPSC prep. Create yours:';
+function openSh(){$('shwa').href='https://wa.me/?text='+encodeURIComponent(STXT+' '+PAGE);$('shtg').href='https://t.me/share/url?url='+encodeURIComponent(PAGE)+'&text='+encodeURIComponent(STXT);$('sh').className='sh on'}
 function closeSh(){$('sh').className='sh'}
 $('shr').onclick=openSh;$('shx').onclick=closeSh;$('sh').onclick=function(e){if(e.target===$('sh'))closeSh()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSh()});
-$('shmore').onclick=function(){navigator.share({text:STXT,url:LINK}).catch(function(){})};
-$('shig').onclick=function(){var cv=stories();blobsOf(cv,'upsc-wrapped-story-',function(fs){if(canFiles(fs)){navigator.share({files:fs}).catch(function(){});return}
- fs.forEach(function(f,k){setTimeout(function(){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},k*350)});var b=$('igbox');b.className='ig on';b.textContent='This browser cannot send images to Instagram directly, so we saved the 4 Story images. Open Instagram on your phone, tap + then Story, and pick them from your gallery. On a computer, move the images to your phone first (AirDrop, email or WhatsApp to yourself).'})};
-$('shcp').onclick=function(){var b=$('shcp'),ok=function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(STXT+' '+LINK).then(ok,function(){prompt('Copy this',STXT+' '+LINK)});else prompt('Copy this',STXT+' '+LINK)};
+$('shcp').onclick=function(){var b=$('shcp'),t=STXT+' '+PAGE,ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy link'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt('Copy this',t)});else prompt('Copy this',t)};
 $('again').onclick=function(){document.body.classList.remove('made');$('inp').value='';CUR=null;history.replaceState(null,'',location.pathname);$('prompt').scrollIntoView({behavior:'smooth',block:'start'})};
 function tryText(t,quiet){try{if(!looksLike(t))throw 0;var d=parseAny(t);$('inp').value=t;$('err').textContent='';run(d);return true}catch(e){if(!quiet)$('err').textContent="Couldn't find the AI's reply in your clipboard. Copy the whole reply and try again, or paste it in the box.";return false}}
 var armed=false;$('copy').addEventListener('click',function(){armed=true});
