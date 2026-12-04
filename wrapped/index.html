@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPSC Wrapped: your mark sheet, offer letter and first posting | Swarrthiias</title><meta name="description" content="Paste one prompt into your own AI, paste its answer back, and get swipeable UPSC Wrapped cards. Runs in your browser. Nothing is uploaded or stored."><link rel="canonical" href="https://swarrthiias.com/wrapped/"><meta property="og:site_name" content="Swarrthiias"><meta property="og:type" content="website"><meta property="og:url" content="https://swarrthiias.com/wrapped/"><meta property="og:title" content="UPSC Wrapped: your prep year in shareable cards"><meta property="og:description" content="One prompt, your own AI, four cards. Nothing leaves your browser."><meta name="twitter:card" content="summary"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700;800&family=Archivo+Black&family=Space+Mono:wght@400;700&family=Caveat:wght@700&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,700&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<style>
+.wr{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+.wr h1{font-size:48px}.wr .lead{font-size:19px;color:var(--soft);margin:18px 0 0}
+.steps{margin:36px 0 0;display:grid;gap:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.step .n{font:600 13px 'Public Sans';color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.step h2{font-size:22px;margin:6px 0 10px}
+.step p{margin:0 0 12px;color:var(--soft);font-size:15.5px}
+textarea,pre.prompt{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--sunk);font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);padding:14px;margin:0}
+pre.prompt{white-space:pre-wrap;max-height:220px;overflow:auto}
+textarea{min-height:140px;resize:vertical;background:#fff}
+button.b{font:600 15px 'Public Sans';padding:10px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin-top:12px;margin-right:8px}
+button.b.o{background:none;color:var(--ink);border-color:var(--line)}
+.note{font-size:13.5px;color:var(--faint);margin-top:12px}
+.err{color:#b3261e;font-size:14.5px;margin-top:10px;min-height:1em}
+#out{display:none;margin-top:44px}
+#out h2{font-size:28px;margin-bottom:4px}
+.stage{position:relative;margin-top:18px}.optrow{margin-top:14px;font-size:15px;color:var(--soft)}.optrow select{font:600 15px "Public Sans";padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(100%,420px);scroll-snap-align:center;margin:0 auto}
+.slide canvas{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 8px 30px rgba(20,24,31,.16)}
+.slide .acts{display:flex;justify-content:center;margin-top:10px}
+.slide .acts button{font:600 14px 'Public Sans';background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--ink);cursor:pointer;margin:0 4px}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+@media(max-width:560px){.wr h1{font-size:36px}}
+</style></head><body>
+<header class="top"><div class="w bar"><a class="logo" href="/">Swaarthi IAS<small>An aspirant's notebook</small></a><nav><a href="/compare/">Compare coachings</a><a href="/ai/">The AI way</a><a href="/blog/">Blog</a><a href="/quick/">Quick reads</a></nav></div></header>
+<main class="wr">
+<div class="eyebrow">UPSC Wrapped</div>
+<h1>Your UPSC mark sheet, offer letter, train ticket and first posting.</h1>
+<p class="lead">Your AI has watched you study all year. Make it spill. Paste its answer here and get four swipeable cards: mark sheet, offer letter, LBSNAA ticket and first posting. All satire, all yours.</p>
+<div class="steps">
+<div class="step"><div class="n">Step 1</div><h2>Copy this prompt into your AI</h2><p>Use the ChatGPT, Claude or Gemini where you did most of your UPSC study.</p><pre class="prompt" id="prompt"></pre><button class="b" id="copy">Copy prompt</button></div>
+<div class="step"><div class="n">Step 2</div><h2>Paste its answer here</h2><p>Your AI replies with a link and a data block. Easiest: tap the link it gives you. Or copy its whole reply and tap the button below, or paste it in the box.</p><textarea id="inp" placeholder="Or paste the AI's reply here (the link, or the JSON block)"></textarea><button class="b" id="clip">Paste from clipboard</button><button class="b" id="go">Make my cards</button><button class="b o" id="demo">See a sample first</button><div class="err" id="err"></div>
+<div class="note">Privacy: what you paste, or the data in a link, is read by this page in your browser and turned into images there. It is not uploaded, stored or tracked, and no cookies are set. The clipboard button reads your clipboard only when you allow it, only to look for the AI's reply, and nothing leaves your device. Close the tab and it is gone. Your AI provider already holds your chats; that part is between you and them. Ask it to leave out names, and check the answer before you post.</div></div>
+</div>
+<section id="out"><h2>Your UPSC Wrapped</h2><p class="sub">Swipe. Save any card or share them all.</p>
+<div class="optrow"><label for="optsel">Your optional subject</label> <select id="optsel"></select></div><div class="stage"><div class="track" id="track"></div>
+<div class="nav"><button id="prev" aria-label="Previous">&larr;</button><div class="dots" id="dots"></div><button id="next" aria-label="Next">&rarr;</button></div></div>
+<button class="b" id="dlall">Save all cards</button><button class="b o" id="shr">Share</button>
+<div class="note">Satire for fun. Not affiliated with UPSC or LBSNAA. Marks are your AI's 0 to 10 self-ratings of each paper, scaled into the range real CSE 2022-25 rank holders scored. It is your AI's guess, not a prediction.</div></section>
+</main>
+<script>
+(function(){
+var PROMPT=`Make my "UPSC Wrapped": a funny, affectionate mark sheet of how I studied for the UPSC Civil Services exam, based on our past conversations (and the memory you hold about me, if you have it).
+
+Rules:
+- Use only what you can actually see. Estimate where needed. If you cannot see much history, say so in "nt" and keep numbers modest. Never invent specifics.
+- Leave out my name and any personal details.
+- Tone for text fields: playful Hinglish, like a friend teasing me. Short, specific, never cruel.
+- Rate each paper 0 to 10 for how much I studied it AND how deep I went (5 = average aspirant, 10 = topper-level, 0 = never touched). Order: GS1, GS2, GS3, GS4, Essay, Optional.
+- Reply with exactly TWO things and no other text.
+
+THING 1: one single link, on one line, in exactly this form. Use + for spaces. Do not use & # % or quotes inside the text values (use a comma instead). Fill every <...>:
+https://swarrthiias.com/wrapped/#v=1&per=2026&r=<six ratings, comma separated>&rm=<six remarks of max 4 words, separated by ~>&on=<optional subject>&ss=<sessions>&q=<questions asked>&ad=<active days>&rs=<times I restarted or abandoned a topic>&ts=<top subject>&ws=<weakest topic>&st=<longest streak in days>&bd=<busiest weekday>&bt=<busiest hour, e.g. 11 PM>&pn=<funny 2 to 4 word prep personality, e.g. The 2 AM Article 21>&pl=<one teasing sentence about my study style>&cd=<joke cadre tied to my habits, e.g. Wherever Chai Is Good>&fp=<joke first posting tied to my top subject, e.g. SDM, Constitution Nagar>&rc=<one oddly specific real stat from our chats>&nt=<note, or empty>
+
+THING 2: the same data as one compact JSON line in a code block, as a backup, with these keys: period, ratings {gs1, gs2, gs3, gs4, essay, optional}, remarks {gs1, gs2, gs3, gs4, essay, optional}, optional_name, sessions, questions, active_days, restarts, top_subject, weak_subject, longest_streak_days, busiest_day, busiest_time, persona {name, line}, cadre, first_posting, receipt, note.`;
+document.getElementById('prompt').textContent=PROMPT;
+var $=function(i){return document.getElementById(i)};
+var W=1080,H=1350,M=88,CW=W-2*M,INK='#14181f',NAVY='#1d2a52',RED='#8a2a1d';
+var DISP="'Archivo Black','Arial Black',Impact,sans-serif",SANS="'Public Sans',system-ui,sans-serif",SERIF="'Newsreader',Georgia,serif",MONO="'Space Mono',ui-monospace,monospace",HAND="'Caveat','Comic Sans MS',cursive";
+// Real CSE 2022-25 rank-holder bands (10th pct, median, 90th pct), n=165. Source: upscprepnotes.in/toppers/marks-database
+var BAND={gs1:[84,99,113],gs2:[104,113,126],gs3:[79,90,100],gs4:[104,116,130],essay:[99,118,136],optional:[257,279,306]};
+var MAXM={gs1:250,gs2:250,gs3:250,gs4:250,essay:250,optional:500};
+var KEYS=['gs1','gs2','gs3','gs4','essay','optional'];
+var LAB={gs1:'GS Paper I',gs2:'GS Paper II',gs3:'GS Paper III',gs4:'GS Paper IV (Ethics)',essay:'Essay'};
+var OPTS=['Sociology','Anthropology','Political Science & IR','Public Administration','Geography','History','Philosophy','Law','Economics','Psychology','Literature','Other'];
+var AIRS=["1 (in Mummy's heart)","1 (Sharma ji's son: 2)","1 (in the family group)","1 (in chai consumption)"];
+function mapScore(k,r){var b=BAND[k];r=Math.max(0,Math.min(10,r));return Math.round(r<=5?b[0]+(b[1]-b[0])*r/5:b[1]+(b[2]-b[1])*(r-5)/5)}
+function band(r){return r>=9?'Topper territory.':r>=7?'Strong. Examiner nodded.':r>=5?'Solid middle. Safe.':r>=3?'Needs a rewrite.':"We don't talk about this."}
+var SAMPLE={period:"2026",ratings:{gs1:6,gs2:8,gs3:4,gs4:7,essay:5,optional:9},remarks:{gs1:"History ghosted you",gs2:"Polity. Married to it.",gs3:"Economy: BoP? Bad Prep.",gs4:"Calm. Ethical. Sleepy.",essay:"Safe. Very safe.",optional:"Sanskritised, fully."},optional_name:"Sociology",sessions:412,questions:2380,active_days:187,restarts:3,top_subject:"Polity",weak_subject:"Balance of payments",longest_streak_days:23,busiest_day:"Sunday",busiest_time:"11 PM",persona:{name:"The 2 AM Article 21",line:"Revises at midnight, doubts at 2, still shows up with a fresh notebook."},cadre:"Wherever Chai Is Good",first_posting:"SDM, Constitution Nagar",receipt:"Asked about Article 21 at 3 AM, 14 times",roast:"Tum syllabus nahi padh rahe, syllabus tumhe padh raha hai.",note:""};
+function s(v,n){v=(v==null?'':String(v)).replace(/\s+/g,' ').trim();n=n||80;if(v.length<=n)return v;v=v.slice(0,n);var i=v.lastIndexOf(' ');return (i>n*0.5?v.slice(0,i):v).replace(/[,;:.\s]+$/,'')+'…'}
+function num(v){v=parseInt(String(v).replace(/[^\d]/g,''),10);return isFinite(v)?v:0}
+function rate(v){v=parseFloat(v);return isFinite(v)?Math.max(0,Math.min(10,v)):5}
+function clean(d){
+ var R=d.ratings||{},E=d.remarks||{},p=d.persona||{},o={};
+ KEYS.forEach(function(k){o[k]={r:rate(R[k]),rem:s(E[k],28)}});
+ return {period:s(d.period,12)||String(new Date().getFullYear()),p:o,optName:s(d.optional_name,26)||'Sociology',
+  sessions:num(d.sessions),questions:num(d.questions),days:num(d.active_days),restarts:num(d.restarts),
+  top:s(d.top_subject,28)||'Polity',weak:s(d.weak_subject,40)||'Your weakest paper',streak:num(d.longest_streak_days),day:s(d.busiest_day,12),time:s(d.busiest_time,10)||'11 PM',
+  pname:s(p.name,36)||'The Aspirant',pline:s(p.line,150),cadre:s(d.cadre,40)||'Wherever Chai Is Good',post:s(d.first_posting,44),fact:s(d.receipt,110),roast:s(d.roast,140),note:s(d.note,120)};
+}
+function fromLink(t){
+ var m=/#v=1&([^\s)>\]"'`]+)/.exec(t);if(!m)throw 0;var o={};
+ m[1].split('&').forEach(function(p){var i=p.indexOf('=');if(i<1)return;var k=p.slice(0,i),v=p.slice(i+1).replace(/\+/g,' ');try{v=decodeURIComponent(v)}catch(e){}o[k]=v});
+ var r=(o.r||'').split(/[,.;]/).map(function(x){return parseFloat(x)});if(r.length<6||r.slice(0,6).some(function(x){return !isFinite(x)}))throw 0;
+ if(!o.ss||!o.ts||!o.pn||!o.bt||!o.cd||!o.fp)throw 0;var rm=(o.rm||'').split('~');var K=['gs1','gs2','gs3','gs4','essay','optional'],R={},E={};K.forEach(function(k,i){R[k]=r[i];E[k]=rm[i]||''});
+ return clean({period:o.per,ratings:R,remarks:E,optional_name:o.on,sessions:o.ss,questions:o.q,active_days:o.ad,restarts:o.rs,top_subject:o.ts,weak_subject:o.ws,longest_streak_days:o.st,busiest_day:o.bd,busiest_time:o.bt,persona:{name:o.pn,line:o.pl},cadre:o.cd,first_posting:o.fp,receipt:o.rc,note:o.nt});
+}
+function looksLike(t){return /#v=1&/.test(t)||/"ratings"/.test(t)}
+function parseAny(t){if(/#v=1&/.test(t)){try{return fromLink(t)}catch(e){if(/"ratings"/.test(t))return parse(t);throw e}}return parse(t)}
+function parse(t){
+ t=t.replace(/```[a-z]*/gi,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');
+ if(a<0||b<a)throw 0;var j=JSON.parse(t.slice(a,b+1));if(!j.ratings)throw 0;return clean(j);
+}
+function fmt(n){return n.toLocaleString('en-IN')}
+function hour24(t){var m=/(\d{1,2})(?::\d\d)?\s*(am|pm)/i.exec(t);if(!m)return 23;var h=parseInt(m[1],10)%12;return /pm/i.test(m[2])?h+12:h}
+function wrap(c,t,maxW){var w=t.split(' '),L=[],cur='';w.forEach(function(x){var tt=cur?cur+' '+x:x;if(c.measureText(tt).width>maxW&&cur){L.push(cur);cur=x}else cur=tt});if(cur)L.push(cur);return L}
+function para(c,t,x,y,font,size,min,color,maxW,maxLines,lh){
+ var sz=size,L;do{c.font=font.replace('#',sz);L=wrap(c,t,maxW);if(L.length<=maxLines)break;sz-=2}while(sz>min);
+ if(L.length>maxLines){L=L.slice(0,maxLines);L[maxLines-1]=L[maxLines-1].replace(/\s*\S*$/,'')+'…'}
+ c.fillStyle=color;c.textAlign='left';L.forEach(function(l,i){c.fillText(l,x,y+i*sz*lh)});return y+L.length*sz*lh;
+}
+function fit1(c,t,font,size,min,maxW){var sz=size;do{c.font=font.replace('#',sz);sz-=2}while(c.measureText(t).width>maxW&&sz>min);return sz+2}
+function T(c,t,x,y,font,color,al,sp){c.font=font;c.fillStyle=color;c.textAlign=al||'left';if('letterSpacing' in c)c.letterSpacing=(sp||0)+'px';c.fillText(t,x,y);if('letterSpacing' in c)c.letterSpacing='0px';c.textAlign='left'}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function mk(bg){var cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');c.textBaseline='alphabetic';c.fillStyle=bg;c.fillRect(0,0,W,H);return {cv:cv,c:c}}
+function foot(c,col,disc,dy,bdy){bdy=bdy||0;
+ if(disc)T(c,disc,W/2,1258+(dy||0),'italic 500 22px '+SERIF,col,'center');
+ T(c,'Swaarthi IAS',M,1308+bdy,'400 32px '+DISP,col);T(c,'swarrthiias.com/wrapped',W-M,1306+bdy,'700 24px '+SANS,col,'right');
+}
+function roll(d){var h=hour24(d.time);var hh=h%12||12;return hh+(h>=12?'PM':'AM')+'-'+String(Math.min(9999,d.sessions)).padStart(4,'0')}
+function dateStr(){return new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function build(d){
+ var cards=[],f,c,y,i;
+ var sc={},tot=0;KEYS.forEach(function(k){sc[k]=mapScore(k,d.p[k].r);tot+=sc[k]});
+ // ---- 1 mark sheet
+ f=mk('#f6edd2');c=f.c;
+ c.strokeStyle=NAVY;c.lineWidth=6;c.strokeRect(34,34,W-68,H-68);c.lineWidth=2;c.strokeRect(48,48,W-96,H-96);
+ T(c,'UNOFFICIAL · FOR FUN',W/2,112,'800 22px '+SANS,NAVY,'center',7);
+ var ts=fit1(c,'STATEMENT OF MARKS',"700 #px "+SERIF,80,40,CW);T(c,'STATEMENT OF MARKS',W/2,112+ts*.95,'700 '+ts+'px '+SERIF,NAVY,'center');
+ T(c,'UPSC Wrapped, Civil Services (Aspirant) Examination '+d.period,W/2,246,'italic 500 30px '+SERIF,NAVY,'center');
+ c.fillStyle=NAVY;c.fillRect(M,278,CW,3);
+ T(c,'ROLL NO: '+roll(d),M,322,'400 25px '+MONO,NAVY);T(c,'ATTEMPTS: '+(1+d.restarts)+' (so far)',W-M,322,'400 25px '+MONO,NAVY,'right');
+ c.fillRect(M,342,CW,1);
+ T(c,'PAPER',M+8,386,'800 20px '+SANS,NAVY,'left',2.4);T(c,'MAX',616,386,'800 20px '+SANS,NAVY,'right',2.4);T(c,'GOT',724,386,'800 20px '+SANS,NAVY,'right',2.4);T(c,'EXAMINER SAYS',748,386,'800 20px '+SANS,NAVY,'left',2.4);
+ c.fillRect(M,402,CW,3);
+ y=405;
+ KEYS.forEach(function(k,j){
+  var lab=k==='optional'?(d.opt||d.optName)+' (Optional)':LAB[k];var rem=d.p[k].rem||band(d.p[k].r);
+  var ls=fit1(c,lab,'600 #px '+SERIF,32,22,500);T(c,lab,M+8,y+46,'600 '+ls+'px '+SERIF,NAVY);
+  T(c,String(MAXM[k]),616,y+46,'700 32px '+MONO,NAVY,'right');T(c,String(sc[k]),724,y+46,'700 32px '+MONO,NAVY,'right');
+  var rs=fit1(c,rem,'italic 500 #px '+SERIF,26,17,246);T(c,rem,748,y+44,'italic 500 '+rs+'px '+SERIF,RED);
+  c.globalAlpha=.35;c.fillStyle=NAVY;c.fillRect(M,y+68,CW,1);c.globalAlpha=1;y+=68});
+ c.fillStyle=NAVY;c.fillRect(M,y,CW,3);
+ var tr=tot<790?'Almost. Chai helps.':tot<835?'Topper-adjacent. Breathe.':'Frame this. Seriously.';
+ T(c,'WRITTEN TOTAL',M+8,y+48,'700 32px '+SERIF,NAVY);T(c,'1750',616,y+48,'700 32px '+MONO,NAVY,'right');T(c,String(tot),724,y+48,'700 32px '+MONO,NAVY,'right');var trs=fit1(c,tr,'italic 700 #px '+SERIF,26,17,246);T(c,tr,748,y+46,'italic 700 '+trs+'px '+SERIF,RED);
+ c.fillRect(M,y+68,CW,3);c.fillRect(M,y+75,CW,1);
+ var by=y+108;c.lineWidth=3;c.strokeStyle=NAVY;
+ c.strokeRect(M,by,CW/2-12,132);c.strokeRect(M+CW/2+12,by,CW/2-12,132);
+ T(c,'RESULT',M+20,by+36,'800 18px '+SANS,NAVY,'left',2.6);T(c,'QUALIFIED*',M+20,by+98,'400 42px '+DISP,RED);
+ T(c,'PREDICTED AIR',M+CW/2+32,by+36,'800 18px '+SANS,NAVY,'left',2.6);
+ var air=AIRS[d.sessions%AIRS.length];para(c,air,M+CW/2+32,by+82,'400 #px '+DISP,32,22,RED,CW/2-56,2,1.2);
+ T(c,'REMARKS',M,by+190,'800 18px '+SANS,NAVY,'left',2.6);
+ para(c,d.pname+'. '+d.pline,M,by+232,'700 #px '+HAND,36,24,RED,580,2,1.1);
+ T(c,'Chai-in-Chief',W-M-130,by+235,'700 36px '+HAND,NAVY,'center');c.fillStyle=NAVY;c.fillRect(W-M-290,by+248,290,2);T(c,'CONTROLLER OF OVERTHINKING',W-M-145,by+274,'600 15px '+SANS,NAVY,'center',2);
+ foot(c,NAVY,"*Qualified for chai. Not affiliated with UPSC. Marks scaled to real CSE 2022-25 rank-holder ranges.",-16,-30);
+ cards.push(f.cv);
+ // ---- 2 offer
+ f=mk('#ffffff');c=f.c;var nb=Math.max(1,Math.round(d.days/13));
+ c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.arc(M+45,125,45,0,7);c.stroke();T(c,'IAS',M+45,140,'400 34px '+DISP,INK,'center');
+ T(c,'Government of Your Imagination',M+120,118,'700 40px '+SERIF,INK);T(c,'DEPT. OF ASPIRATIONAL APPOINTMENTS',M+120,152,'600 18px '+SANS,'#555','left',3);
+ c.fillStyle=INK;c.fillRect(M,190,CW,4);
+ T(c,'No. WRAP/'+d.period+'/'+roll(d),M,238,'400 22px '+MONO,INK);T(c,'Date: '+dateStr(),W-M,238,'400 22px '+MONO,INK,'right');
+ var os=fit1(c,'Offer of appointment',"400 #px "+DISP,76,48,CW);T(c,'Offer of appointment',M,348,'400 '+os+'px '+DISP,INK);
+ y=para(c,'Dear Aspirant, after '+fmt(d.sessions)+' sessions, '+fmt(d.questions)+' questions and one unhealthy relationship with '+d.top+', you are hereby offered the post of Probationer, Imaginary Administrative Service.',M,420,'500 #px '+SERIF,36,30,INK,CW,5,1.4);
+ y+=14;var items=['Report to LBSNAA, Mussoorie. Bring '+nb+' notebooks and 0 excuses.','Your cadre is '+d.cadre+'.','Sleep is optional. It was already optional.',d.weak+' will be tested on day one.','Joining time: '+d.time+', the hour you work best.'];
+ items.forEach(function(t,k){T(c,(k+1)+'.',M,y+34,'700 34px '+SERIF,INK);y=para(c,t,M+48,y+34,'500 #px '+SERIF,34,28,INK,CW-48,3,1.35)+14});
+ c.save();c.translate(830,1160);c.rotate(-.1);c.scale(.8,.8);c.strokeStyle='#1d3fbb';c.lineWidth=7;c.strokeRect(-150,-44,300,88);c.font='400 46px '+DISP;c.fillStyle='#1d3fbb';c.textAlign='center';c.fillText('ACCEPTED',0,16);c.restore();
+ foot(c,INK,'Satire. Not a real offer. Not affiliated with UPSC or LBSNAA.');
+ cards.push(f.cv);
+ // ---- 3 ticket
+ f=mk('#1d3fbb');c=f.c;
+ para(c,'Your ticket to LBSNAA is confirmed',M-28,200,'400 #px '+DISP,78,52,'#fff',W-2*M+56,3,1.08);
+ var tx=60,ty=370,tw=W-120,th=700;c.fillStyle='#fffdf5';rr(c,tx,ty,tw,th,28);c.fill();
+ var pnr='2AM '+String(d.sessions).padStart(4,'0')+' '+String(d.questions%1000).padStart(3,'0');
+ T(c,'E-TICKET (NOT REAL)',tx+44,ty+66,'700 22px '+SANS,INK,'left',2.2);T(c,'PNR '+pnr,tx+tw-44,ty+66,'700 22px '+SANS,INK,'right',2.2);
+ c.strokeStyle=INK;c.lineWidth=3;c.setLineDash([12,9]);c.beginPath();c.moveTo(tx+44,ty+90);c.lineTo(tx+tw-44,ty+90);c.stroke();c.setLineDash([]);
+ T(c,'FROM',tx+44,ty+150,'600 22px '+SANS,'#555','left',2);T(c,'TO',tx+tw-44,ty+150,'600 22px '+SANS,'#555','right',2);
+ c.font='400 66px '+DISP;var hw=c.measureText('HOME').width,mw=c.measureText('MUSSOORIE').width;T(c,'HOME',tx+44,ty+232,'400 66px '+DISP,INK);T(c,'MUSSOORIE',tx+tw-44,ty+232,'400 66px '+DISP,INK,'right');var ax=((tx+44+hw)+(tx+tw-44-mw))/2;c.strokeStyle='#1d3fbb';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(ax-26,ty+210);c.lineTo(ax+26,ty+210);c.moveTo(ax+6,ty+190);c.lineTo(ax+28,ty+210);c.lineTo(ax+6,ty+230);c.stroke();c.lineCap='butt';
+ var g=[['PASSENGER','ASPIRANT, 1A'],['COACH / SEAT','Self-Doubt / '+(d.streak||21)],['DEPARTS',d.time.toUpperCase()],['BAGGAGE',nb+' notebooks']];
+ g.forEach(function(a,k){var gx=tx+44+(k%2)*(tw/2-10),gy=ty+330+Math.floor(k/2)*110;T(c,a[0],gx,gy,'700 18px '+SANS,'#666','left',2.4);var sz=fit1(c,a[1],'700 #px '+MONO,38,22,tw/2-70);T(c,a[1],gx,gy+46,'700 '+sz+'px '+MONO,INK)});
+ var seed=d.sessions*7+d.questions,x=tx+44,bx;c.fillStyle=INK;
+ while(x<tx+tw-44){seed=(seed*1103515245+12345)&0x7fffffff;var bw=3+(seed%4)*3;if(x+bw>tx+tw-44)break;c.fillRect(x,ty+th-170,bw,100);x+=bw+3+((seed>>4)%3)*3}
+ para(c,'Snacks onboard: Maggi, chai, unresolved doubts. Please do not revise '+d.top+' aloud.',M-28,ty+th+76,'600 #px '+SANS,34,26,'#dfe6ff',W-2*M+56,3,1.35);
+ foot(c,'#fff','Satire. Not a real ticket. Not affiliated with UPSC, LBSNAA or Indian Railways.',-6);
+ cards.push(f.cv);
+ // ---- 4 posting
+ f=mk('#ffd23f');c=f.c;var bx0=70,by0=90,bw0=W-140,bh0=950;
+ c.fillStyle=INK;rr(c,bx0+14,by0+14,bw0,bh0,6);c.fill();c.fillStyle='#fffdf5';rr(c,bx0,by0,bw0,bh0,6);c.fill();c.strokeStyle=INK;c.lineWidth=5;rr(c,bx0,by0,bw0,bh0,6);c.stroke();
+ var px=bx0+50,pw=bw0-100;
+ T(c,'OFFICE ORDER · FIRST POSTING',px,by0+66,'800 20px '+SANS,INK,'left',4);
+ var post=d.post||('SDM, '+d.top+' Nagar');
+ y=para(c,'You are posted as '+post+'.',px,by0+160,'400 #px '+DISP,80,44,INK,pw,3,1.06);
+ y=para(c,'Charge: 3 files, 1 jeep, 400 phone calls before breakfast.',px,y+24,'500 #px '+SERIF,36,28,INK,pw,2,1.3);
+ y+=20;var rows=[['Strength',d.top],['Known risk',d.weak],['Longest streak',d.streak+(d.streak===1?' day':' days')],['Peak hour',(d.day?d.day+', ':'')+d.time],['Personality',d.pname]];
+ if(d.fact)rows.push(['Receipt',d.fact]);
+ c.lineWidth=1;rows.forEach(function(a){c.globalAlpha=.4;c.fillStyle=INK;c.fillRect(px,y,pw,2);c.globalAlpha=1;T(c,a[0],px,y+44,'700 28px '+SERIF,INK);
+  var vs=fit1(c,a[1],'italic 500 #px '+SERIF,30,20,pw-250);T(c,a[1],px+pw,y+44,'italic 500 '+vs+'px '+SERIF,RED,'right');y+=62});
+ para(c,'Your turn. Get your posting at swarrthiias.com/wrapped',M-14,by0+bh0+110,'400 #px '+DISP,50,36,INK,W-2*M+28,2,1.15);
+ foot(c,INK,'Satire. Not an official order. Not affiliated with UPSC.',0);
+ cards.push(f.cv);
+ return cards;
+}
+var cards=[],cur=0;
+function dl(cv,n){cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='upsc-wrapped-'+n+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)})}
+function show(d){
+ cards=build(d);var tr=$('track'),dots=$('dots');tr.innerHTML='';dots.innerHTML='';
+ cards.forEach(function(cv,k){var sl=document.createElement('div');sl.className='slide';sl.appendChild(cv);var a=document.createElement('div');a.className='acts';var b=document.createElement('button');b.textContent='Save card '+(k+1);b.onclick=function(){dl(cv,k+1)};a.appendChild(b);sl.appendChild(a);tr.appendChild(sl);var i=document.createElement('i');dots.appendChild(i)});
+ $('out').style.display='block';upd();tr.scrollTo(0,0);$('out').scrollIntoView({behavior:'smooth'});
+}
+function upd(){var tr=$('track'),sl=tr.children;if(!sl.length)return;var best=0,bd=1e9,mid=tr.scrollLeft+tr.clientWidth/2;for(var k=0;k<sl.length;k++){var dd=Math.abs(sl[k].offsetLeft+sl[k].offsetWidth/2-mid);if(dd<bd){bd=dd;best=k}}cur=best;[].forEach.call($('dots').children,function(e,k){e.className=k===cur?'on':''})}
+function go(n){var sl=$('track').children;n=Math.max(0,Math.min(sl.length-1,n));$('track').scrollTo({left:sl[n].offsetLeft-($('track').clientWidth-sl[n].offsetWidth)/2,behavior:'smooth'})}
+$('track').addEventListener('scroll',function(){requestAnimationFrame(upd)});
+$('prev').onclick=function(){go(cur-1)};$('next').onclick=function(){go(cur+1)};
+document.addEventListener('keydown',function(e){if($('out').style.display!=='block'||/TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+function ready(){var l=['400 40px "Archivo Black"','700 40px "Public Sans"','800 40px "Public Sans"','600 40px "Public Sans"','500 40px Newsreader','700 40px Newsreader','italic 500 40px Newsreader','italic 700 40px Newsreader','400 40px "Space Mono"','700 40px "Space Mono"','700 40px Caveat'].map(function(f){return document.fonts?document.fonts.load(f):Promise.resolve()});return Promise.all(l).catch(function(){})}
+var CUR=null;function run(d){CUR=d;var sel=$('optsel');sel.innerHTML='';var m=OPTS.filter(function(o){return d.optName.toLowerCase().indexOf(o.toLowerCase().split(' ')[0])>=0})[0];if(!m){m='Other';}OPTS.forEach(function(o){var op=document.createElement('option');op.value=o;op.textContent=o==='Other'&&!OPTS.some(function(x){return x===d.optName})?'Other ('+d.optName+')':o;sel.appendChild(op)});sel.value=m;d.opt=m==='Other'?d.optName:m;ready().then(function(){show(d)})}
+$('optsel').onchange=function(){if(!CUR)return;var v=$('optsel').value;CUR.opt=v==='Other'?CUR.optName:v;var keep=cur;show(CUR);setTimeout(function(){go(keep)},50)};
+$('go').onclick=function(){$('err').textContent='';try{var d=parseAny($('inp').value);run(d)}catch(e){$('err').textContent="That doesn't look like the AI's reply. Paste the whole reply: the link, or the JSON block under it. If the link got cut off, paste the JSON block."}};
+$('demo').onclick=function(){run(clean(SAMPLE))};
+$('copy').onclick=function(){var b=$('copy');var done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy prompt'},1800)};if(navigator.clipboard)navigator.clipboard.writeText(PROMPT).then(done,function(){sel()});else sel();function sel(){var r=document.createRange();r.selectNodeContents($('prompt'));var g=getSelection();g.removeAllRanges();g.addRange(r);document.execCommand('copy');done()}};
+$('dlall').onclick=function(){cards.forEach(function(cv,k){setTimeout(function(){dl(cv,k+1)},k*350)})};
+$('shr').onclick=function(){var fs=[];var n=0;cards.forEach(function(cv,k){cv.toBlob(function(b){fs.push(new File([b],'upsc-wrapped-'+(k+1)+'.png',{type:'image/png'}));if(++n===cards.length){fs.sort(function(a,b){return a.name<b.name?-1:1});if(navigator.canShare&&navigator.canShare({files:fs}))navigator.share({files:fs,text:'My UPSC Wrapped, by my own AI. Satire. Get yours at swarrthiias.com/wrapped'}).catch(function(){});else alert('Sharing is not supported here. Use Save all cards, then post them.')}})})};
+function tryText(t,quiet){try{if(!looksLike(t))throw 0;var d=parseAny(t);$('inp').value=t;$('err').textContent='';run(d);return true}catch(e){if(!quiet)$('err').textContent="Couldn't find the AI's reply in your clipboard. Copy the whole reply and try again, or paste it in the box.";return false}}
+var armed=false;$('copy').addEventListener('click',function(){armed=true});
+$('clip').onclick=function(){$('err').textContent='';if(!navigator.clipboard||!navigator.clipboard.readText){$('err').textContent="Your browser can't read the clipboard. Paste into the box instead.";return}navigator.clipboard.readText().then(function(t){tryText(t,false)},function(){$('err').textContent="Clipboard access was blocked. Paste into the box instead."})};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState!=='visible'||!armed||CUR||!navigator.clipboard||!navigator.clipboard.readText)return;navigator.clipboard.readText().then(function(t){if(tryText(t,true))armed=false},function(){})});
+function fromHash(){var hs=location.hash;if(/^#v=1&/.test(hs)){try{run(fromLink(location.href));return true}catch(e){$('err').textContent="That link looks cut off or changed. Go back to your AI's reply and paste the JSON block below instead."}}return false}
+window.addEventListener('hashchange',fromHash);
+if(/[?&]sample/.test(location.search))run(clean(SAMPLE));else fromHash();
+})();
+</script></body></html>
